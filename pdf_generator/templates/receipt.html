@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Чек {{ invoice_id }}</title>
+    <style>
+        body {
+            font-family: "DejaVu Sans", "Roboto", sans-serif;
+            color: #222;
+            padding: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        h1 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            font-size: 22px;
+        }
+        .info {
+            margin: 15px 0 25px;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        .num {
+            text-align: right;
+        }
+        .total {
+            text-align: right;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Товарный чек № {{ invoice_id }}</h1>
+    <div class="info">
+        <strong>Покупатель:</strong> {{ invoice.customer }}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Наименование товара</th>
+                <th class="num">Кол-во</th>
+                <th class="num">Цена, руб.</th>
+                <th class="num">Сумма, руб.</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in records %}
+            <tr>
+                <td>{{ row.item }}</td>
+                <td class="num">{{ row.qty }}</td>
+                <td class="num">{{ row.price }}</td>
+                <td class="num">{{ row.amount }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">
+        Итого позиций в чеке: {{ records | length }}
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "customer": "Иван Петров",
+    "item": "Кофе зерновой 1кг",
+    "qty": 2,
+    "price": 1200,
+    "amount": 2400
+  },
+  {
+    "invoice_id": "INV-001",
+    "customer": "Иван Петров",
+    "item": "Фильтры бумажные (100 шт)",
+    "qty": 1,
+    "price": 350,
+    "amount": 350
+  },
+  {
+    "invoice_id": "INV-002",
+    "customer": "Анна Смирнова",
+    "item": "Чай зелёный листовой",
+    "qty": 3,
+    "price": 450,
+    "amount": 1350
+  }
+]
